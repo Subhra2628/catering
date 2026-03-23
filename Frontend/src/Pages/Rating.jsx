@@ -9,7 +9,7 @@ const RatingForm = () => {
   const [comments, setcomments] = useState("");
   // Fetch average rating 
   useEffect(() => {
-    fetch("http://localhost:3000/api/rating/average")
+    fetch("https://catering-service-1.onrender.com/api/rating/average")
       .then(res => res.json())
       .then(data => {
         setAvgRating(Number(data.avg_rating).toFixed(1));
@@ -19,7 +19,7 @@ const RatingForm = () => {
   }, [submitted]); 
 //Fetch Latest rating
 useEffect(()=>{
-fetch("http://localhost:3000/api/rating/latest")
+fetch("https://catering-service-1.onrender.com/api/rating/latest")
 .then(res=>res.json())
 .then(data=>{
   setlatest(data.rating)
@@ -38,7 +38,7 @@ fetch("http://localhost:3000/api/rating/latest")
   }
 
     try {
-      const res = await fetch("http://localhost:3000/api/rating", {
+      const res = await fetch("https://catering-service-1.onrender.com/api/rating", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ rating,comments }),

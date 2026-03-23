@@ -11,7 +11,7 @@ const AdminLogin = () => {
   e.preventDefault();
 setLoading(true);
   try {
-    const res = await fetch("http://localhost:3000/api/admin/login", {
+    const res = await fetch("https://catering-service-1.onrender.com/api/admin/login", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",

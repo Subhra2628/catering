@@ -15,7 +15,7 @@ const AdminDashboard = () => {
 
   const fetchData = async () => {
     try {
-      const bookingRes = await fetch("http://localhost:3000/api/admin/manage/bookings", {
+      const bookingRes = await fetch("https://catering-service-1.onrender.com/api/admin/manage/bookings", {
         headers: { 
             "Content-Type": "application/json",Authorization: `Bearer ${token}` },
       });
@@ -23,7 +23,7 @@ const AdminDashboard = () => {
       const bookingData = await bookingRes.json();
       setBookings(bookingData);
 
-      const ratingRes = await fetch("http://localhost:3000/api/admin/manage/ratings", {
+      const ratingRes = await fetch("https://catering-service-1.onrender.com/api/admin/manage/ratings", {
         headers: { Authorization: `Bearer ${token}` },
       });
       if (!ratingRes.ok) throw new Error("Failed to fetch ratings");
@@ -40,7 +40,7 @@ const AdminDashboard = () => {
   const handleDelete = async (type, id) => {
     if (!window.confirm("Are you sure?")) return;
     try {
-      const res = await fetch(`http://localhost:3000/api/admin/manage/${type}/${id}`, {
+      const res = await fetch(`https://catering-service-1.onrender.com/api/admin/manage/${type}/${id}`, {
         method: "DELETE",
         headers: { Authorization: `Bearer ${token}` },
       });

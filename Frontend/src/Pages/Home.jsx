@@ -19,7 +19,7 @@ const Home = () => {
 
   // Fetch events
   useEffect(() => {
-    fetch("http://localhost:3000/api/events")
+    fetch("https://catering-service-1.onrender.com/api/events")
       .then((res) => {
         if (!res.ok) throw new Error("Failed to fetch");
         return res.json();

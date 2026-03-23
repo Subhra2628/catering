@@ -12,7 +12,7 @@ const Members = () => {
   const currentMembers = members.slice(indexOfFirst, indexOfLast);
 
   useEffect(() => {
-    fetch("http://localhost:3000/api/members")
+    fetch("https://catering-service-1.onrender.com/api/members")
       .then((res) => {
         if (!res.ok) throw new Error("Failed to fetch members");
         return res.json();

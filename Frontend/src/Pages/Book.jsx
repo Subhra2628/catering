@@ -19,7 +19,7 @@ const Book = () => {
       return;
     }
     try {
-      const res = await fetch("http://localhost:3000/api/otp", {
+      const res = await fetch("https://catering-service-1.onrender.com/api/otp", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email, phone }),
@@ -54,7 +54,7 @@ if (!emailOtp) {
       return;
     }
     try {
-      const res = await fetch("http://localhost:3000/api/bookings", {
+      const res = await fetch("https://catering-service-1.onrender.com/api/bookings", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
