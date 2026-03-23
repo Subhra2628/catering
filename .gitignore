@@ -1,3 +1,13 @@
+# Node modules for all folders
 node_modules/
 **/node_modules/
+
+# Environment variables
 .env
+
+# Build folders
+frontend/dist/
+backend/dist/
+
+# Logs
+*.log
