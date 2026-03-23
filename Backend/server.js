@@ -15,19 +15,22 @@ const path = require("path");
 
 const app = express();
 
-// ✅ Parse JSON & URL-encoded bodies
+//  Parse JSON & URL-encoded bodies
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
-
-// ✅ CORS setup
-app.use(
-  cors({
-    origin: "http://localhost:5173",
-    methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
-    allowedHeaders: ["Content-Type", "Authorization"],
-    credentials: true,
-  })
-);
+app.use(cors({
+  origin: ["http://localhost:5173","https://catering-service-aubb.vercel.app"], //  frontend URL
+  credentials: true
+}));
+//  CORS setup
+// app.use(
+//   cors({
+//     origin: "http://localhost:5173",
+//     methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+//     allowedHeaders: ["Content-Type", "Authorization"],
+//     credentials: true,
+//   })
+// );
 // app.options("/*", (req, res) => {
 //   res.sendStatus(200);
 // });
