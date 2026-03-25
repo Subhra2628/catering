@@ -19,7 +19,10 @@ const app = express();
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(cors({
-  origin: ["http://localhost:5173","https://catering-service-aubb.vercel.app"], //  frontend URL
+  origin: [
+    "http://localhost:5173",
+    "https://catering-service-2.onrender.com" // your frontend on Render
+  ],
   credentials: true
 }));
 //  CORS setup
