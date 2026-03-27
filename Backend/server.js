@@ -17,11 +17,25 @@ const app = express();
 
 //  Parse JSON & URL-encoded bodies
 app.use(express.json());
+async function showTables() {
+  try {
+    const [tables] = await db.query("SHOW TABLES");
+    console.log("Tables in DB:", tables);
+  } catch (err) {
+    console.error("DB Error:", err);
+  }
+}
+
+showTables();
 app.use(express.urlencoded({ extended: true }));
+
 app.use(cors({
   origin: [
     "http://localhost:5173",
-    "https://catering-service-2.onrender.com" // your frontend on Render
+    "https://catering-project-tau.vercel.app",
+    "https://catering-service-2.onrender.com",
+    "https://catering-project-git-master-subhradips-projects-f5cbf0de.vercel.app",
+    "https://catering-project-ahyxwjdey-subhradips-projects-f5cbf0de.vercel.app"
   ],
   credentials: true
 }));
@@ -47,7 +61,18 @@ app.use((req, res, next) => {
   console.log("Body:", req.body);
   next();
 });
+async function testDB() {
+  try {
+    const [tables] = await db.query("SHOW TABLES");
+    console.log("Tables in DB:", tables.map(t => Object.values(t)[0]));
+  } catch (err) {
+    console.error("DB Error:", err);
+  }
+}
+testDB();
 
+// Make `db` available to routes
+app.locals.db = db;
 // ✅ API routes
 app.use("/api/admin", adminroutes);
 app.use("/api/events", eventroute);
@@ -59,6 +84,19 @@ app.use("/api/admin/manage", adminActions);
 app.get("/", (req, res) => {
   res.send("Catering API Running...");
 });
+
+
+// async function testDB() {
+//   try {
+//     const [dbName] = await db.query("SELECT DATABASE() AS db");
+//     console.log("Connected to database:", dbName[0].db);
+
+//     const [tables] = await db.query("SHOW TABLES");
+//     console.log("Tables in DB:", tables);
+//   } catch (err) {
+//     console.error("DB Error:", err);
+//   }
+// }
 
 // ✅ Start server
 const PORT = process.env.PORT || 3000;
