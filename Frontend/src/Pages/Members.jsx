@@ -107,7 +107,7 @@ const Members = () => {
   const currentMembers = members.slice(indexOfFirst, indexOfLast);
 
   useEffect(() => {
-    fetch("https://catering-service-2.onrender.com/api/members")
+    fetch("https://cateringbackend-9xc9.onrender.com/api/members")
       .then((res) => {
         if (!res.ok) throw new Error("Failed to fetch members");
         return res.json();
@@ -144,7 +144,7 @@ const Members = () => {
                   className="w-44 h-44 flex flex-col items-center justify-center rounded-full bg-white/90 backdrop-blur shadow-lg hover:scale-110 transition-transform duration-300"
                 >
                   <img
-                    src={`https://catering-service-2.onrender.com${member.picture}`}
+                    src={`https://cateringbackend-9xc9.onrender.com${member.picture}`}
                     alt={member.name}
                     className="w-16 h-16 rounded-full object-cover border-2 border-yellow-400 mb-2"
                   />

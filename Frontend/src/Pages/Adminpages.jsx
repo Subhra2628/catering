@@ -14,7 +14,7 @@ const AdminDashboard = () => {
     try {
       // Fetch Bookings
       const bookingRes = await fetch(
-        "https://catering-service-2.onrender.com/api/admin/manage/bookings",
+        "https://cateringbackend-9xc9.onrender.com/api/admin/manage/bookings",
         { headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` } }
       );
       if (!bookingRes.ok) throw new Error("Failed to fetch bookings");
@@ -23,7 +23,7 @@ const AdminDashboard = () => {
 
       // Fetch Ratings
       const ratingRes = await fetch(
-        "https://catering-service-2.onrender.com/api/admin/manage/ratings",
+        "https://cateringbackend-9xc9.onrender.com/api/admin/manage/ratings",
         { headers: { Authorization: `Bearer ${token}` } }
       );
       if (!ratingRes.ok) throw new Error("Failed to fetch ratings");
@@ -43,7 +43,7 @@ const AdminDashboard = () => {
 
     try {
       const res = await fetch(
-        `https://catering-service-2.onrender.com/api/admin/manage/${type}/${id}`,
+        `https://cateringbackend-9xc9.onrender.com/api/admin/manage/${type}/${id}`,
         { method: "DELETE", headers: { Authorization: `Bearer ${token}` } }
       );
       if (!res.ok) throw new Error("Delete failed");

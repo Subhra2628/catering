@@ -141,7 +141,7 @@ const Home = () => {
 
   // Fetch events
   useEffect(() => {
-    fetch("https://catering-service-2.onrender.com/api/events")
+    fetch("https://cateringbackend-9xc9.onrender.com/api/events")
       .then((res) => {
         if (!res.ok) throw new Error("Failed to fetch");
         return res.json();

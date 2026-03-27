@@ -94,7 +94,7 @@ const AdminLogin = () => {
     setLoading(true);
     try {
       const res = await fetch(
-        "https://catering-service-2.onrender.com/api/admin/login",
+       "https://cateringbackend-9xc9.onrender.com/api/admin/login",
         {
           method: "POST",
           headers: { "Content-Type": "application/json" },

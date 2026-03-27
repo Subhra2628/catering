@@ -226,7 +226,7 @@
 
 
 
-const BASE_URL = "https://catering-service-2.onrender.com"; // Render backend URL
+const BASE_URL = "https://cateringbackend-9xc9.onrender.com"; // Render backend URL
 import React, { useState } from "react";
 
 const Book = () => {
