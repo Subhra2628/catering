@@ -1,54 +1,49 @@
+
+
+
 const express = require("express");
 const router = express.Router();
-const db = require("../Config/Db"); // mysql2/promise
-const verifyadmin = require("../Middleware/admin");
+const db = require("../Config/Db");
+const verifyAdmin = require("../Middleware/admin");
 
-// Get all bookings
-router.get("/bookings", verifyadmin, async (req, res) => {
+
+router.get("/bookings", verifyAdmin, async (req, res) => {
+    console.log("BOOKINGS API HIT");
   try {
-    const [results] = await db.query("SELECT * FROM bookings");
+    const [results] = await db.query("SELECT * FROM bookings ORDER BY id DESC");
     res.json(results);
   } catch (err) {
-    console.error(err);
-    res.status(500).json({ message: "DB error", error: err.message });
+    res.status(500).json({ message: "DB error" });
   }
 });
 
-// Get all events
-router.get("/events", verifyadmin, async (req, res) => {
+// GET: ratings
+router.get("/ratings", verifyAdmin, async (req, res) => {
   try {
-    const [results] = await db.query("SELECT * FROM events");
-    res.json(results);
-  } catch (err) {
-    console.error(err);
-    res.status(500).json({ message: "DB error", error: err.message });
-  }
-});
-
-// Delete booking by ID
-router.delete("/bookings/:id", verifyadmin, async (req, res) => {
-  const { id } = req.params;
-  try {
-    const [result] = await db.query("DELETE FROM bookings WHERE id = ?", [id]);
-    if (result.affectedRows === 0)
-      return res.status(404).json({ message: "Booking not found" });
-
-    res.json({ message: "Booking deleted" });
-  } catch (err) {
-    console.error(err);
-    res.status(500).json({ message: "DB error", error: err.message });
-  }
-});
-
-// Get all ratings
-router.get("/ratings", verifyadmin, async (req, res) => {
-  try {
-    const [rows] = await db.query("SELECT * FROM ratings");
+    const [rows] = await db.query("SELECT * FROM ratings ORDER BY id DESC");
     res.json(rows);
   } catch (err) {
-    console.error(err);
-    res.status(500).json({ message: "DB error", error: err.message });
+    res.status(500).json({ message: "DB error" });
   }
 });
 
+// DELETE: bookings/:id
+router.delete("/bookings/:id", verifyAdmin, async (req, res) => {
+  try {
+    const [result] = await db.query("DELETE FROM bookings WHERE id = ?", [req.params.id]);
+    res.json({ message: "Deleted" });
+  } catch (err) {
+    res.status(500).json({ message: "Delete failed" });
+  }
+});
+
+// DELETE: ratings/:id
+router.delete("/ratings/:id", verifyAdmin, async (req, res) => {
+  try {
+    await db.query("DELETE FROM ratings WHERE id = ?", [req.params.id]);
+    res.json({ message: "Deleted" });
+  } catch (err) {
+    res.status(500).json({ message: "Delete failed" });
+  }
+});
 module.exports = router;

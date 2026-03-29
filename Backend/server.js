@@ -1,7 +1,7 @@
 // server.js
+require("dotenv").config();
 const express = require("express");
 const cors = require("cors");
-require("dotenv").config();
 const db = require("./Config/Db"); // your mysql2 pool
 const eventroute = require("./Routes/EventsRoute");
 const Booking = require("./Routes/BookingRoute");
@@ -22,37 +22,17 @@ app.use(express.urlencoded({ extended: true }));
 app.use(cors({
   origin: [
     "http://localhost:5173",
-    "https://catering-project-tau.vercel.app",
-    "https://catering-service-2.onrender.com",
-    "https://catering-project-git-master-subhradips-projects-f5cbf0de.vercel.app",
-    "https://catering-project-ahyxwjdey-subhradips-projects-f5cbf0de.vercel.app"
+   
   ],
+   methods: ["GET", "POST", "PUT", "DELETE"],
+  allowedHeaders: ["Content-Type", "Authorization"],
   credentials: true
 }));
 
-// ✅ Serve static images
+// Serve static images
 app.use("/images", express.static(path.join(__dirname, "Images")));
 
-// ✅ Logging middleware
-app.use((req, res, next) => {
-  console.log(`\n[API HIT] ${req.method} ${req.originalUrl}`);
-  console.log("Headers:", req.headers);
-  console.log("Body:", req.body);
-  next();
-});
 
-// ✅ Test DB connection and show tables
-async function testDB() {
-  try {
-    const [tables] = await db.query("SHOW TABLES");
-    console.log("Connected to DB. Tables:", tables.map(t => Object.values(t)[0]));
-  } catch (err) {
-    console.error("DB Error:", err);
-  }
-}
-testDB();
-
-// Make `db` available to routes
 app.locals.db = db;
 
 // ✅ API routes
@@ -61,8 +41,8 @@ app.use("/api/events", eventroute);
 app.use("/api/bookings", Booking);
 app.use("/api/members", Members);
 app.use("/api/otp", Otps);
-app.use("/api/rating", rates);
-app.use("/api/admin/manage", adminActions);
+app.use("/api/rating/manage", rates);
+app.use("/api/admin", adminActions);
 
 // ✅ Root route
 app.get("/", (req, res) => {

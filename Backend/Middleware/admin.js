@@ -1,30 +1,30 @@
+
 const jwt = require("jsonwebtoken");
 
 const verifyAdmin = (req, res, next) => {
-  // Get the Authorization header
   const authHeader = req.headers.authorization;
 
-  if (!authHeader) {
-    return res.status(403).json({ message: "No token provided" });
+  if (!authHeader || !authHeader.startsWith("Bearer ")) {
+    return res.status(403).json({ message: "Access denied. No token provided." });
   }
 
-  //  Extract token from "Bearer <token>"
   const token = authHeader.split(" ")[1];
 
-  if (!token) {
-    return res.status(403).json({ message: "No token provided" });
-  }
+  try {
+    // const decoded = jwt.verify(token, process.env.JWT_SECRET || "fallback_secret");
+    const SECRET = process.env.JWT_SECRET || "secretkey";
 
-  // Verify token
-  jwt.verify(token, "secretkey", (err, decoded) => {
-    if (err) {
-      return res.status(401).json({ message: "Unauthorized" });
+const decoded = jwt.verify(token, SECRET);
+    
+    if (decoded.role !== "admin") {
+      return res.status(403).json({ message: "Access denied. Admin role required." });
     }
 
-    // Attach decoded payload to request
     req.admin = decoded;
     next();
-  });
+  } catch (err) {
+    return res.status(401).json({ message: "Invalid or expired token." });
+  }
 };
 
 module.exports = verifyAdmin;

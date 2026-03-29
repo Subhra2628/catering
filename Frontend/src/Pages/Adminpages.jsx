@@ -1,58 +1,75 @@
 import React, { useEffect, useState } from "react";
-
+import safeFetch from "../Utils/safeFetch";
 const AdminDashboard = () => {
   const [bookings, setBookings] = useState([]);
   const [ratings, setRatings] = useState([]);
   const [loading, setLoading] = useState(true);
+  // const token = localStorage.getItem("token");
+
+  // useEffect(() => {
+  //   if (token) fetchData();
+  //   else {
+  //     alert("No admin token found. Please log in.");
+  //     window.location.href = "/admin-login";
+  //   }
+  // }, [token]);
+useEffect(() => {
   const token = localStorage.getItem("token");
 
-  useEffect(() => {
-    if (token) fetchData();
-  }, [token]);
+  if (!token) {
+    alert("No admin token found. Please log in.");
+    window.location.href = "/admin-login";
+  } else {
+    fetchData();
+  }
+}, []);
+ 
 
   const fetchData = async () => {
+    setLoading(true);
     try {
-      // Fetch Bookings
-      const bookingRes = await fetch(
-        "https://cateringbackend-9xc9.onrender.com/api/admin/manage/bookings",
-        { headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` } }
+      // Fetch bookings
+      const bookingsData = await safeFetch(
+        "http://localhost:3000/api/admin/bookings",
+        // { headers: { Authorization: `Bearer ${token}` } }
       );
-      if (!bookingRes.ok) throw new Error("Failed to fetch bookings");
-      const bookingData = await bookingRes.json();
-      setBookings(bookingData);
+      setBookings(bookingsData);
 
-      // Fetch Ratings
-      const ratingRes = await fetch(
-        "https://cateringbackend-9xc9.onrender.com/api/admin/manage/ratings",
-        { headers: { Authorization: `Bearer ${token}` } }
+      // Fetch ratings
+      const ratingsData = await safeFetch(
+        "http://localhost:3000/api/admin/ratings",
+        // { headers: { Authorization: `Bearer ${token}` } }
       );
-      if (!ratingRes.ok) throw new Error("Failed to fetch ratings");
-      const ratingData = await ratingRes.json();
-      setRatings(ratingData);
-
-      setLoading(false);
+      setRatings(ratingsData);
     } catch (error) {
-      console.error(error);
+      console.error("Fetch error:", error);
+      alert(error.message || "Failed to fetch admin data");
+    } finally {
       setLoading(false);
-      alert("Failed to fetch data. Please check your connection or login again.");
     }
   };
 
+
+
+
   const handleDelete = async (type, id) => {
-    if (!window.confirm("Are you sure you want to delete this?")) return;
+    if (!window.confirm(`Are you sure you want to delete this ${type.slice(0, -1)}?`)) return;
 
     try {
-      const res = await fetch(
-        `https://cateringbackend-9xc9.onrender.com/api/admin/manage/${type}/${id}`,
-        { method: "DELETE", headers: { Authorization: `Bearer ${token}` } }
-      );
-      if (!res.ok) throw new Error("Delete failed");
+      
+      await safeFetch(`http://localhost:3000/api/admin/${type}/${id}`, {
+        method: "DELETE",
+        // headers: { Authorization: `Bearer ${token}` },
+      });
 
-      if (type === "bookings") setBookings(bookings.filter((b) => b.id !== id));
-      if (type === "ratings") setRatings(ratings.filter((r) => r.id !== id));
+      // Remove from state
+      if (type === "bookings") setBookings(prev => prev.filter(b => b.id !== id));
+      if (type === "ratings") setRatings(prev => prev.filter(r => r.id !== id));
+      
+      alert("Deleted successfully!");
     } catch (error) {
-      console.error(error);
-      alert("Failed to delete. Please try again.");
+      console.error("Delete error:", error);
+      alert(error.message || "Failed to delete. Please try again.");
     }
   };
 
@@ -65,15 +82,20 @@ const AdminDashboard = () => {
 
   return (
     <div className="min-h-screen bg-gray-100 p-6">
-      <header className="flex justify-between items-center mb-6">
-        <h1 className="text-3xl font-bold text-gray-800">Admin Dashboard</h1>
-        <button
-          onClick={handleLogout}
-          className="bg-red-600 hover:bg-red-700 text-white font-semibold px-5 py-2 rounded-lg shadow-md transition"
-        >
-          Logout
-        </button>
-      </header>
+      <header className="relative mb-6">
+    
+    <h1 className="text-3xl font-bold text-gray-800 text-center">
+      Admin Dashboard
+    </h1>
+
+    <button
+      onClick={handleLogout}
+      className="absolute right-0 top-0 bg-red-600 hover:bg-red-700 text-white font-semibold px-5 py-2 rounded-lg shadow-md transition"
+    >
+      Logout
+    </button>
+
+  </header>
 
       {/* Bookings Section */}
       <section className="bg-white rounded-xl shadow-md p-6 mb-8">
@@ -99,7 +121,7 @@ const AdminDashboard = () => {
                   </td>
                 </tr>
               ) : (
-                bookings.map((b) => (
+                bookings.map(b => (
                   <tr key={b.id} className="border-b hover:bg-gray-50 transition">
                     <td className="p-3">{b.id}</td>
                     <td className="p-3">{b.customer_name}</td>
@@ -143,7 +165,7 @@ const AdminDashboard = () => {
                   </td>
                 </tr>
               ) : (
-                ratings.map((r) => (
+                ratings.map(r => (
                   <tr key={r.id} className="border-b hover:bg-gray-50">
                     <td className="p-3 font-bold text-blue-600">{r.rating}/10</td>
                     <td className="p-3">{r.comments}</td>
